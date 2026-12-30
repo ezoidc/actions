@@ -32,5 +32,5 @@ jobs:
           test -n "$EZOIDC_WELCOME"
           echo "$REDACT"
         env:
-          EZOIDC_WELCOME: ${{ steps.variables.outputs.EZOIDC_WELCOME }}
+          EZOIDC_WELCOME: ${{ steps.variables.outputs.welcome }}
           REDACT: ${{ steps.variables.outputs.redact }}
