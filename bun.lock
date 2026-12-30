@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "ezoidc-variables-output",
+      "name": "ezoidc-actions",
       "dependencies": {
         "@actions/core": "^3.0.1",
       },

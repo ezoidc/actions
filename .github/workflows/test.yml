@@ -15,7 +15,6 @@ jobs:
           audience: https://test.ezoidc.dev
       - run: |
           test -n "$EZOIDC_WELCOME"
-          echo "$EZOIDC_SECRET"
 
   test-output:
     permissions:
@@ -30,7 +29,6 @@ jobs:
           audience: https://test.ezoidc.dev
       - run: |
           test -n "$EZOIDC_WELCOME"
-          echo "$REDACT"
         env:
           EZOIDC_WELCOME: ${{ steps.variables.outputs.welcome }}
           REDACT: ${{ steps.variables.outputs.redact }}

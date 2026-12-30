@@ -1,0 +1,11 @@
+{
+  "name": "ezoidc-actions",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build src/index.js --target node --minify --outfile dist/index.js"
+  },
+  "dependencies": {
+    "@actions/core": "^3.0.1"
+  }
+}
