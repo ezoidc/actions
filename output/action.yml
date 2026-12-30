@@ -1,0 +1,30 @@
+name: 'ezoidc variables output'
+description: |
+  Export outputs from ezoidc
+inputs:
+  audience:
+    default: ""
+    description: |
+      The token's audience
+  token:
+    default: ""
+    description: |-
+      An existing token to use for authentication
+  host:
+    description: |-
+      Override the address of the server
+    required: false
+outputs: {}
+runs:
+  using: composite
+  steps:
+    - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+      env:
+        AUDIENCE: ${{ inputs.audience }}
+        EZOIDC_TOKEN: ${{ inputs.token || env.EZOIDC_TOKEN }}
+        EZOIDC_HOST: ${{ inputs.host || env.EZOIDC_HOST }}
+        SCRIPT_PATH: ${{ github.action_path }}/script.js
+      with:
+        script: |
+          const { SCRIPT_PATH } = process.env;
+          require(SCRIPT_PATH)({github, context, core})
