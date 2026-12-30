@@ -1,0 +1,20 @@
+name: 'ezoidc variables output'
+description: |
+  Export outputs from ezoidc
+inputs:
+  audience:
+    default: ""
+    description: |
+      The token's audience
+  token:
+    default: ""
+    description: |-
+      An existing token to use for authentication
+  host:
+    description: |-
+      Override the address of the server
+    required: false
+outputs: {}
+runs:
+  using: node24
+  main: index.js

@@ -34,3 +34,23 @@ If the audience is not a valid URL that can be reached by the workflow, the addr
 | `audience` | The token's audience | `""` |
 | `token` | An existing token to use for authentication | `""`|
 | `host` | Override the address of the server | `""` |
+
+## `ezoidc/actions/output`
+
+Set workflow outputs from an ezoidc server, using each variable's name as the output name. It accepts the same inputs as `ezoidc/actions/env`:
+
+```yaml
+- uses: ezoidc/actions/output@v1
+  id: variables
+  with:
+    audience: https://test.ezoidc.dev
+- run: echo "${{ steps.variables.outputs.MY_VARIABLE }}"
+```
+
+### Inputs
+
+| Name | Description | Default |
+| --- | --- | --- |
+| `audience` | The token's audience | `""` |
+| `token` | An existing token to use for authentication | `""`|
+| `host` | Override the address of the server | `""` |
