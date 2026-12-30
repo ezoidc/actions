@@ -5,7 +5,7 @@
 Set environment variables in a workflow job from an ezoidc server. By default, the action will request a token from the GitHub OIDC provider using the provided `audience`. For example:
 
 ```yaml
-- uses: ezoidc/actions/env@v1
+- uses: ezoidc/actions/env@v2
   with:
     audience: https://test.ezoidc.dev
 ```
@@ -13,7 +13,7 @@ Set environment variables in a workflow job from an ezoidc server. By default, t
 If a token was already created, it can be provided with the `token` input or `EZOIDC_TOKEN` environment variable.
 
 ```yaml
-- uses: ezoidc/actions/env@v1
+- uses: ezoidc/actions/env@v2
   with:
     token: ${{ env.EZOIDC_TOKEN }}
 ```
@@ -21,7 +21,7 @@ If a token was already created, it can be provided with the `token` input or `EZ
 If the audience is not a valid URL that can be reached by the workflow, the address of the server can be overridden with the `host` input or `EZOIDC_HOST` environment variable.
 
 ```yaml
-- uses: ezoidc/actions/env@v1
+- uses: ezoidc/actions/env@v2
   with:
     audience: cluster.local
     host: https://test.ezoidc.dev
@@ -40,11 +40,13 @@ If the audience is not a valid URL that can be reached by the workflow, the addr
 Set workflow outputs from an ezoidc server, using each variable's name as the output name. It accepts the same inputs as `ezoidc/actions/env`:
 
 ```yaml
-- uses: ezoidc/actions/output@v1
+- uses: ezoidc/actions/output@v2
   id: variables
   with:
     audience: https://test.ezoidc.dev
-- run: echo "${{ steps.variables.outputs.MY_VARIABLE }}"
+- run: echo "make use of $VARIABLE"
+  env:
+    VARIABLE: ${{ steps.variables.outputs.variable }}
 ```
 
 ### Inputs
